@@ -66,13 +66,10 @@ public class LiquidGlassActivity extends BaseSetupWizardActivity {
                     QS_PANEL_STYLE_PENGUIN);
             Settings.Secure.putInt(getContentResolver(), SETTING_DUAL_SHADE, 1);
         }
-        if (glass) {
-            final boolean cos = mCosExperience.isChecked();
-            Settings.Secure.putInt(getContentResolver(), SETTING_COS_EXPERIENCE, cos ? 1 : 0);
-            if (cos) {
-                Settings.Secure.putInt(getContentResolver(), SETTING_LIQUID_GLASS_STYLE,
-                        LIQUID_GLASS_STYLE_COS);
-            }
+        if (glass && mCosExperience.isChecked()) {
+            Settings.Secure.putInt(getContentResolver(), SETTING_COS_EXPERIENCE, 1);
+            Settings.Secure.putInt(getContentResolver(), SETTING_LIQUID_GLASS_STYLE,
+                    LIQUID_GLASS_STYLE_COS);
         }
         super.onNextPressed();
     }
